@@ -68,7 +68,7 @@ for /f %%i in ('type ^"%USERPROFILE%\.peco-cd^" ^| peco') do (
 :end
 ```
 
-## phq = peco + ghq for windows
+## phq = peco + ghq on windows
 
 ```dosbatch
 @echo off

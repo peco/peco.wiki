@@ -101,3 +101,24 @@ for my $entry ($feed->entries) {
   print $entry->title . "\0" . $entry->link . "\n";
 }
 ```
+
+## jump to gem directory managed by bundler
+
+bundler_gems command
+
+```ruby
+#!/bin/env ruby
+# -*- encoding: utf-8 -*-
+
+require 'bundler'
+
+Bundler.load.specs.sort_by { |s| s.name }.each do |s|
+  puts s.full_gem_path
+end
+```
+
+```sh
+cd $(bundler_gems | peco)
+```
+
+

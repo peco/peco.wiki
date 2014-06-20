@@ -79,7 +79,7 @@ for /f %%i in ('ghq list -p ^| peco') do (
 )
 ```
 
-## feed reader using peco on windows
+## pfeed = feed reader using peco on windows
 
 ```perl
 @echo off

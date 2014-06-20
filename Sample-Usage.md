@@ -61,7 +61,7 @@ rem If you have a problem caused by character-set, modify below part like:
 rem   'type ^"%USERPROFILE%\.peco-cd^" ^| iconv -f char -t utf-8 ^| peco'
 rem
 for /f %%i in ('type ^"%USERPROFILE%\.peco-cd^" ^| peco') do (
-  cd %%i
+  cd /d %%i
   break
 )
 

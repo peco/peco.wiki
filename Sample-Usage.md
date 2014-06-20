@@ -24,7 +24,7 @@ http://gongo.hatenablog.com/entry/2014/06/19/232538
 
 ## pcd : directory changer on windows
 
-```dos
+```dosbatch
 @echo off
 
 if "%1" equ "add" (

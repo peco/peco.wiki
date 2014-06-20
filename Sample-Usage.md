@@ -2,7 +2,7 @@
 
 requires [ghq](https://github.com/motemen/ghq)
 
-```zsh
+```sh
 function peco-godoc() {
     local selected_dir=$(ghq list --full-path | peco --query "$LBUFFER")
     if [ -n "$selected_dir" ]; then

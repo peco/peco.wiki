@@ -24,7 +24,7 @@ For windows
 @echo off
 
 for /f %%i in ('ghq list -p ^| peco') do (
-  cd %%i
+  cd /d %%i
   break
 )
 ```

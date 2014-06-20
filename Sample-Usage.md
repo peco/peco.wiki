@@ -67,3 +67,26 @@ for /f %%i in ('type ^"%USERPROFILE%\.peco-cd^" ^| peco') do (
 
 :end
 ```
+
+## feed reader using peco
+
+```perl
+@echo off
+
+for /f %%i in ('more +8 %~f0 ^| perl -S - ^| peco --null') do (
+  start %%i
+  break
+)
+exit /b 0
+use strict;
+use warnings;
+
+use XML::Feed;
+use YAML::Syck;
+
+my $feed = XML::Feed->parse(URI->new('http://qiita.com/tags/go/feed'))
+  or die XML::Feed->errstr;
+for my $entry ($feed->entries) {
+  print $entry->title . "\0" . $entry->link . "\n";
+}
+```

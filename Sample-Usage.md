@@ -18,17 +18,6 @@ zle -N peco-godoc
 bindkey '^g' peco-godoc # map to whatever key you like
 ```
 
-For windows
-
-```dosbatch
-@echo off
-
-for /f %%i in ('ghq list -p ^| peco') do (
-  cd /d %%i
-  break
-)
-```
-
 ## pecrant = vagrant global-status + peco
 
 http://gongo.hatenablog.com/entry/2014/06/19/232538
@@ -79,7 +68,18 @@ for /f %%i in ('type ^"%USERPROFILE%\.peco-cd^" ^| peco') do (
 :end
 ```
 
-## feed reader using peco
+## phq = peco + ghq for windows
+
+```dosbatch
+@echo off
+
+for /f %%i in ('ghq list -p ^| peco') do (
+  cd /d %%i
+  break
+)
+```
+
+## feed reader using peco on windows
 
 ```perl
 @echo off

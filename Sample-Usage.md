@@ -121,4 +121,13 @@ end
 cd $(bundler_gems | peco)
 ```
 
-
+## writeback result to prompt (with zle)
+```sh
+function peco_and_writeback() {
+    BUFFER=$($LBUFFER | peco)
+    CURSOR=$#BUFFER
+    zle -R -c
+}
+zle -N peco_and_writeback
+bindkey '^K' peco_and_writeback
+```

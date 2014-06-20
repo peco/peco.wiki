@@ -22,7 +22,7 @@ bindkey '^g' peco-godoc # map to whatever key you like
 
 http://gongo.hatenablog.com/entry/2014/06/19/232538
 
-## pcd : directory changer on windows
+## pcd = directory changer on windows
 
 ```dosbatch
 @echo off

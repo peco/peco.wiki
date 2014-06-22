@@ -18,6 +18,10 @@ zle -N peco-godoc
 bindkey '^g' peco-godoc # map to whatever key you like
 ```
 
+## pecodoc (minus ghq)
+
+http://d.hatena.ne.jp/syohex/20140620/1403257070
+
 ## pecrant = vagrant global-status + peco
 
 http://gongo.hatenablog.com/entry/2014/06/19/232538

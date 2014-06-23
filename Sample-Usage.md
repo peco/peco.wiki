@@ -1,3 +1,12 @@
+## pecoghq = ghq + peco (miyagawa)
+
+This version shortens the displayed path so that stuff like your username doesn't repeat (e.g. /Users/lestrrat/.../src/github.com/somebody/foobar will match my "lestrrat" username when it's not the github username it's matching:
+
+```
+# feed this result into cd via zsh or whatever
+ghq list -p | perl -nlpe 's[.*src/(.*)][$1\0$_]' | peco --null
+```
+
 ## pecodoc = ghq + godoc + peco on zsh
 
 requires [ghq](https://github.com/motemen/ghq)

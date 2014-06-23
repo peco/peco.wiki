@@ -144,3 +144,11 @@ function peco_and_writeback() {
 zle -N peco_and_writeback
 bindkey '^K' peco_and_writeback
 ```
+
+## perl local::lib (cpanm/carton) doc viewer
+
+[by cho45](http://twitter.com/cho45/status/480993578760417281)
+
+```
+perldoc $(ls local/lib/perl5/**/*.pm | peco)
+```

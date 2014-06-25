@@ -152,3 +152,25 @@ bindkey '^K' peco_and_writeback
 ```
 perldoc $(ls local/lib/perl5/**/*.pm | peco)
 ```
+
+## perldoc browser
+
+[by @jhthorsen](https://github.com/jhthorsen/snippets/blob/master/perl/perldocbrowser)
+
+```
+#!/bin/sh
+PECO=$(which peco);
+
+if [ "_$PECO" = "_" ]; then
+  echo "You need to install peco. https://github.com/peco/peco";
+  exit 1;
+fi
+
+POD=$(perl -MFile::Find -E'for my $d (grep{/\w/}@INC){find sub{$File::Find::name=~/$d\/?(.*)\.(?:pod|pm)$/&&say $1=~s!/!::!gr},$d;}' | $PECO);
+
+if [ -n $POD ]; then
+  perldoc $@ $POD;
+else
+  perldoc $@;
+fi
+```

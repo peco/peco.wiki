@@ -168,3 +168,7 @@ https://gist.github.com/anonymous/19bbb1eadf4f1c6bd761
 ## php builtin function browser
 
 https://gist.github.com/yuya-takeyama/3963c64af6be037c277e
+
+## peco + snippets
+
+http://blog.glidenote.com/blog/2014/06/26/snippets-peco-percol/

@@ -164,3 +164,7 @@ perldoc $(perl -MFile::Find -E'for my $d (grep{/\w/}@INC){find sub{$File::Find::
 ## auto-complete from history
 
 https://gist.github.com/anonymous/19bbb1eadf4f1c6bd761
+
+## php builtin function browser
+
+https://gist.github.com/yuya-takeyama/3963c64af6be037c277e

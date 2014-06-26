@@ -160,3 +160,7 @@ perldoc $(ls local/lib/perl5/**/*.pm | peco)
 ```
 perldoc $(perl -MFile::Find -E'for my $d (grep{/\w/}@INC){find sub{$File::Find::name=~/$d\/?(.*)\.(?:pod|pm)$/&&say $1=~s!/!::!gr},$d;}'|peco)
 ```
+
+## auto-complete from history
+
+https://gist.github.com/anonymous/19bbb1eadf4f1c6bd761

@@ -177,14 +177,13 @@ http://blog.glidenote.com/blog/2014/06/26/snippets-peco-percol/
 
 Put this in your `.vimrc`:
 
-    function! PecoOpen()
-      let filename = system("find . -type f | peco")
-      let filename = substitute(filename, '\n$', '', '')
-      if empty(filename)
-        return
-      endif
-      execute "e " . filename
-    endfunction
-    nnoremap <Leader>op :call PecoOpen()<CR>
+```vim
+function! PecoOpen()
+  for filename in split(system("find . -type f | peco"), "\n")
+    execute "e" filename
+  endfor
+endfunction
+nnoremap <Leader>op :call PecoOpen()<CR>
+```
 
 Now you can use the mapleader (backslash by default) and `op` to bring up a list of files in and underneath the current directory and use peco to select a file to open.

@@ -9,7 +9,7 @@ Add part of below into your `config.json`
 ```json
 {
     "CustomMatcher": {
-        "C/Migemo": [
+        "Migemo": [
             "migemogrep",
             "$QUERY"
         ]

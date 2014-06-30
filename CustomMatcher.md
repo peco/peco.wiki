@@ -1,4 +1,4 @@
-## C/Migemo
+## Migemo
 
 ```sh
 $ go get github.com/koron/gomigemo/cmd/migemogrep

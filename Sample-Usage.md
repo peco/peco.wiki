@@ -187,3 +187,7 @@ nnoremap <Leader>op :call PecoOpen()<CR>
 ```
 
 Now you can use the mapleader (backslash by default) and `op` to bring up a list of files in and underneath the current directory and use peco to select a file to open.
+
+## peco + git branch (git checkout to branch)
+
+https://gist.github.com/iori-o/ee6b19d08f0fc162a647

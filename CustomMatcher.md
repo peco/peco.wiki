@@ -1,7 +1,7 @@
 ## Migemo
 
 ```sh
-$ go get github.com/koron/gomigemo/cmd/migemogrep
+$ go get github.com/peco/migemogrep
 ```
 
 Add part of below into your `config.json`

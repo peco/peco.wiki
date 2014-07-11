@@ -191,3 +191,7 @@ Now you can use the mapleader (backslash by default) and `op` to bring up a list
 ## peco + git branch (git checkout to branch)
 
 https://gist.github.com/iori-o/ee6b19d08f0fc162a647
+
+## bash + linux installer
+
+https://gist.github.com/tobynet/eab44788828dd01c487c

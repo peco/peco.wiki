@@ -27,9 +27,11 @@ Optionally, you may add "Args" and "BufferThreshold" parameters:
     "CustomFilter": {
         "Migemo": {
             "Cmd": "migemogrep",
-            "Args": [ "$QUERY" ], # If you don't provide Args, this is the default
+            "Args": [ "$QUERY" ],
             "BufferThreshold": 20
         ]
     }
 }
 ```
+
+If you do not provide an "Args" parameter, the default is `[ "$QUERY" ]`. If you do not provide a BufferThreshold parameter, the default is `100`

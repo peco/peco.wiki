@@ -1,3 +1,7 @@
+**THIS IS DEPRECATED AS OF peco v0.3.0. Please see CustomFilter instead**
+
+
+
 ## Migemo
 
 See the [README for migemogrep](https://github.com/peco/migemogrep/blob/master/README.md) on how to get the binary releases (including homebrew)

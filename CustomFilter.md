@@ -14,8 +14,8 @@ Add part of below into your `config.json`
 {
     "CustomFilter": {
         "Migemo": {
-            "Cmd": "migemogrep",
-        ]
+            "Cmd": "migemogrep"
+        }
     }
 }
 ```
@@ -29,7 +29,7 @@ Optionally, you may add "Args" and "BufferThreshold" parameters:
             "Cmd": "migemogrep",
             "Args": [ "$QUERY" ],
             "BufferThreshold": 20
-        ]
+        }
     }
 }
 ```

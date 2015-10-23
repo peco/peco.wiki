@@ -35,3 +35,7 @@ Optionally, you may add "Args" and "BufferThreshold" parameters:
 ```
 
 If you do not provide an "Args" parameter, the default is `[ "$QUERY" ]`. If you do not provide a BufferThreshold parameter, the default is `100`
+
+## Migemo / Word / helm-like negate match
+
+See the [pgrepper](https://github.com/rubikitch/pgrepper/) .

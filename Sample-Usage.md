@@ -207,3 +207,22 @@ Put this in your `$HOME/.gitconfig`
   rs = "!git diff --name-only --cached | peco --initial-filter=Fuzzy | xargs -r git reset -q --"
   rb = "!git diff --name-only HEAD | peco --initial-filter=Fuzzy | xargs -I {} -r sh -c 'git reset -q -- {}; git checkout -- {} 2>/dev/null'"
 ```
+
+## peco + pass (copy or show)
+Put the following in `$HOME/.password-store/.extensions/peco.bash` (or name it as you wish)
+```bash
+#!/usr/bin/env bash
+this=$(find ~/.password-store -type f \
+            ! -path "$HOME/.password-store/.git/*" \
+            ! -path "$HOME/.password-store/.extensions/*" \
+            ! -path "$HOME/.password-store/.DS_Store"\
+            ! -path "$HOME/.password-store/.gitattributes"\
+            ! -path "$HOME/.password-store/.gpg-id"\
+           | sed "s/\/Users\/diego\/\.password-store\/\(.\+\?\)\.gpg/\1/" \
+           | peco --prompt="[pass]")
+
+[[ -n "$this" ]] && pass $1 $this
+```
+Then `chmod a+x "$HOME/.password-store/.extensions/peco.bash"`. 
+
+Use `pass peco` to choose which password to show. To copy, you can use `pass peco -c` (alternatively, replace `$1` with `-c` to copy by default).

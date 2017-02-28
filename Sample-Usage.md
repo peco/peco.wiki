@@ -209,6 +209,10 @@ Put this in your `$HOME/.gitconfig`
 ```
 
 ## peco + pass (copy or show)
+Ensure `PASSWORD_STORE_ENABLE_EXTENSIONS` is set to `true`:
+
+`export PASSWORD_STORE_ENABLE_EXTENSIONS=true`
+
 Put the following in `$HOME/.password-store/.extensions/peco.bash` (or name it as you wish)
 ```bash
 #!/usr/bin/env bash
@@ -218,7 +222,7 @@ this=$(find ~/.password-store -type f \
             ! -path "$HOME/.password-store/.DS_Store"\
             ! -path "$HOME/.password-store/.gitattributes"\
             ! -path "$HOME/.password-store/.gpg-id"\
-           | sed "s/\/Users\/diego\/\.password-store\/\(.\+\?\)\.gpg/\1/" \
+           | sed 's@'"$HOME"'/\.password-store/\(.\+\?\)\.gpg@\1@' \
            | peco --prompt="[pass]")
 
 [[ -n "$this" ]] && pass $1 $this

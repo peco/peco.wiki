@@ -216,12 +216,7 @@ Ensure `PASSWORD_STORE_ENABLE_EXTENSIONS` is set to `true`:
 Put the following in `$HOME/.password-store/.extensions/peco.bash` (or name it as you wish)
 ```bash
 #!/usr/bin/env bash
-this=$(find ~/.password-store -type f \
-            ! -path "$HOME/.password-store/.git/*" \
-            ! -path "$HOME/.password-store/.extensions/*" \
-            ! -path "$HOME/.password-store/.DS_Store"\
-            ! -path "$HOME/.password-store/.gitattributes"\
-            ! -path "$HOME/.password-store/.gpg-id"\
+this=$(find ~/.password-store -type f -name "*.gpg" \
            | sed 's@'"$HOME"'/\.password-store/\(.\+\?\)\.gpg@\1@' \
            | peco --prompt="[pass]")
 

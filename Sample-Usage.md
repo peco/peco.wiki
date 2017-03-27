@@ -225,3 +225,17 @@ this=$(find ~/.password-store -type f -name "*.gpg" \
 Then `chmod a+x "$HOME/.password-store/.extensions/peco.bash"`. 
 
 Use `pass peco` to choose which password to show. To copy, you can use `pass peco -c` (alternatively, replace `$1` with `-c` to copy by default).
+
+## peco + apt
+
+Something like the function below can make installing packages you don't know the *exact name* much easier:
+
+```
+function iapt() {
+    if [ -z "$1" ]; then
+        echo "Usage: iapt <initial search string> - select packages on peco and they will be installed" 
+    else 
+        sudo apt-cache search $1 | peco | awk '{ print $1 }' | tr "\n" " " | xargs -- sudo apt-get -y install
+    fi  
+}
+```

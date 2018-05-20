@@ -239,3 +239,135 @@ function iapt() {
     fi  
 }
 ```
+## Insert file or directory at cursor position on Bash command-line
+
+Add this code to your `~/.bashrc`. 
+Then, on the Bash command-line, hit `Ctrl-X F` (or `Ctrl-X Ctrl-F`) to fuzzy find a directory (or file) by Peco and insert it at the current cursor position:
+
+```sh
+  __peco_select_dir ()
+  {
+    if command -v fd >/dev/null 2>&1; then
+      builtin typeset DIR="$(command fd --type directory --hidden --no-ignore --exclude .git/ --color never | peco )"
+    else
+      builtin typeset DIR="$(
+      command find \( -path '*/\.*' -o -fstype dev -o -fstype proc \) -type f -print 2> /dev/null \
+        | sed 1d \
+        | cut -b3- \
+        | awk '{a[length($0)" "NR]=$0}END{PROCINFO["sorted_in"]="@ind_num_asc"; for(i in a) print a[i]}' - \
+        | peco
+      )"
+    fi
+
+    if [[ -n $DIR ]]; then
+      builtin bind '"\er": redraw-current-line'
+      builtin bind '"\e^": magic-space'
+
+      DIR=$(printf %q "$DIR")
+
+      READLINE_LINE=${READLINE_LINE:+${READLINE_LINE:0:READLINE_POINT}}${DIR}${READLINE_LINE:+${READLINE_LINE:READLINE_POINT}}
+      READLINE_POINT=$(( READLINE_POINT + ${#DIR} ))
+    else
+      builtin bind '"\er":'
+      builtin bind '"\e^":'
+    fi
+  }
+
+  __peco_select_file ()
+  {
+    if command -v fd >/dev/null 2>&1; then
+      builtin typeset FILE="$(command fd --type file --full-path --hidden --no-ignore --exclude .git/ --color never . | peco)"
+    elif command -v rg >/dev/null 2>&1; then
+      builtin typeset FILE="$(rg --glob "" --files --hidden --no-ignore-vcs --iglob !.git/ --color never | peco)"
+    elif command -v ag >/dev/null 2>&1; then
+      builtin typeset FILE="$(ag --files-with-matches --unrestricted --skip-vcs-ignores --ignore .git/ --nocolor -g "" | peco)"
+    else
+      builtin typeset FILE="$(
+      command find \( -path '*/\.*' -o -fstype dev -o -fstype proc \) -type f -print 2> /dev/null \
+        | sed 1d \
+        | cut -b3- \
+        | awk '{a[length($0)" "NR]=$0}END{PROCINFO["sorted_in"]="@ind_num_asc"; for(i in a) print a[i]}' - \
+        | peco
+      )"
+    fi
+
+    if [[ -n $FILE ]]; then
+      builtin bind '"\er": redraw-current-line'
+      builtin bind '"\e^": magic-space'
+
+      FILE=$(printf %q "$FILE")
+
+      READLINE_LINE=${READLINE_LINE:+${READLINE_LINE:0:READLINE_POINT}}${FILE}${READLINE_LINE:+${READLINE_LINE:READLINE_POINT}}
+      READLINE_POINT=$(( READLINE_POINT + ${#FILE} ))
+    else
+      builtin bind '"\er":'
+      builtin bind '"\e^":'
+    fi
+  }
+
+  bind -m emacs -x '"\e\C-xf": __peco_select_dir'
+  bind -m emacs '"\C-xf": "\e\C-xf\e^\er"'
+  bind -m emacs -x '"\e\C-x\C-f": __peco_select_file'
+  bind -m emacs '"\C-x\C-f": "\e\C-x\C-f\e^\er"'
+```
+
+## Insert file or directory at cursor position on ZSH command-line
+
+Add this code to your `~/.zshrc`. 
+Then, on the ZSH command-line, hit `Ctrl-X F` (or `Ctrl-X Ctrl-F`) to fuzzy find a directory (or file) by Peco and insert it at the current cursor position:
+
+```sh
+  function peco-directories() {
+    local current_buffer=$BUFFER
+    if command -v fd >/dev/null 2>&1; then
+      local dir="$(command fd --type directory --hidden --no-ignore --exclude .git/ --color never | peco )"
+    else
+      local dir="$(
+        command find \( -path '*/\.*' -o -fstype dev -o -fstype proc \) -type d -print 2> /dev/null \
+        | sed 1d \
+        | cut -b3- \
+        | awk '{a[length($0)" "NR]=$0}END{PROCINFO["sorted_in"]="@ind_num_asc"; for(i in a) print a[i]}' - \
+        | peco
+      )"
+    fi
+
+    if [ -n "$dir" ]; then
+      dir=$(echo "$dir" | tr --delete '\n')
+      dir=$(printf %q "$dir")
+
+      BUFFER="${current_buffer}${dir}"
+      CURSOR=$#BUFFER
+    fi
+  }
+
+  function peco-files() {
+    local current_buffer=$BUFFER
+    if command -v fd >/dev/null 2>&1; then
+      local file="$(command fd --type file --hidden --no-ignore --exclude .git/ --color never | peco)"
+    elif command -v rg >/dev/null 2>&1; then
+      local file="$(rg --glob "" --files --hidden --no-ignore-vcs --iglob !.git/ --color never | peco)"
+    elif command -v ag >/dev/null 2>&1; then
+      local file="$(ag --files-with-matches --unrestricted --skip-vcs-ignores --ignore .git/ --nocolor -g "" | peco)"
+    else
+      local file="$(
+      command find \( -path '*/\.*' -o -fstype dev -o -fstype proc \) -type f -print 2> /dev/null \
+        | sed 1d \
+        | cut -b3- \
+        | awk '{a[length($0)" "NR]=$0}END{PROCINFO["sorted_in"]="@ind_num_asc"; for(i in a) print a[i]}' - \
+        | peco
+      )"
+    fi
+
+    if [ -n "$file" ]; then
+      file=$(echo "$file" | tr --delete '\n')
+      file=$(printf %q "$file")
+      BUFFER="${current_buffer}${file}"
+      CURSOR=$#BUFFER
+    fi
+  }
+
+  zle -N peco-directories
+  bindkey '^Xf' peco-directories
+  zle -N peco-files
+  bindkey '^X^f' peco-files
+```

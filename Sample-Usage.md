@@ -317,57 +317,92 @@ Add this code to your `~/.zshrc`.
 Then, on the ZSH command-line, hit `Ctrl-X F` (or `Ctrl-X Ctrl-F`) to fuzzy find a directory (or file) by Peco and insert it at the current cursor position:
 
 ```sh
-  function peco-directories() {
-    local current_buffer=$BUFFER
-    if command -v fd >/dev/null 2>&1; then
-      local dir="$(command fd --type directory --hidden --no-ignore --exclude .git/ --color never | peco )"
-    else
-      local dir="$(
-        command find \( -path '*/\.*' -o -fstype dev -o -fstype proc \) -type d -print 2> /dev/null \
-        | sed 1d \
-        | cut -b3- \
-        | awk '{a[length($0)" "NR]=$0}END{PROCINFO["sorted_in"]="@ind_num_asc"; for(i in a) print a[i]}' - \
-        | peco
-      )"
-    fi
+function peco-directories() {
+  local current_lbuffer="$LBUFFER"
+  local current_rbuffer="$RBUFFER"
+  if command -v fd >/dev/null 2>&1; then
+    local dir="$(command fd --type directory --hidden --no-ignore --exclude .git/ --color never 2>/dev/null | peco )"
+  else
+    local dir="$(
+      command find \( -path '*/\.*' -o -fstype dev -o -fstype proc \) -type d -print 2>/dev/null \
+      | sed 1d \
+      | cut -b3- \
+      | awk '{a[length($0)" "NR]=$0}END{PROCINFO["sorted_in"]="@ind_num_asc"; for(i in a) print a[i]}' - \
+      | peco
+    )"
+  fi
 
-    if [ -n "$dir" ]; then
-      dir=$(echo "$dir" | tr --delete '\n')
-      dir=$(printf %q "$dir")
+  if [ -n "$dir" ]; then
+    dir=$(echo "$dir" | tr --delete '\n')
+    dir=$(printf %q "$dir")
 
-      BUFFER="${current_buffer}${dir}"
+    BUFFER="${current_lbuffer}${file}${current_rbuffer}"
+    CURSOR=$#BUFFER
+  fi
+}
+
+function peco-files() {
+  local current_lbuffer="$LBUFFER"
+  local current_rbuffer="$RBUFFER"
+  if command -v fd >/dev/null 2>&1; then
+    local file="$(command fd --type file --hidden --no-ignore --exclude .git/ --color never 2>/dev/null | peco)"
+  elif command -v rg >/dev/null 2>&1; then
+    local file="$(rg --glob "" --files --hidden --no-ignore-vcs --iglob !.git/ --color never 2>/dev/null | peco)"
+  elif command -v ag >/dev/null 2>&1; then
+    local file="$(ag --files-with-matches --unrestricted --skip-vcs-ignores --ignore .git/ --nocolor -g "" 2>/dev/null | peco)"
+  else
+    local file="$(
+    command find \( -path '*/\.*' -o -fstype dev -o -fstype proc \) -type f -print 2> /dev/null \
+      | sed 1d \
+      | cut -b3- \
+      | awk '{a[length($0)" "NR]=$0}END{PROCINFO["sorted_in"]="@ind_num_asc"; for(i in a) print a[i]}' - \
+      | peco
+    )"
+  fi
+
+  if [ -n "$file" ]; then
+    file=$(echo "$file" | tr --delete '\n')
+    file=$(printf %q "$file")
+    BUFFER="${current_lbuffer}${file}${current_rbuffer}"
+    CURSOR=$#BUFFER
+  fi
+}
+
+zle -N peco-directories
+bindkey '^Xf' peco-directories
+zle -N peco-files
+bindkey '^X^f' peco-files
+```
+
+## Insert recent directory at cursor position on ZSH command-line
+
+Add this code to your `~/.zshrc`. 
+Then, on the ZSH command-line, hit `Ctrl-X R` to fuzzy find a recently changed to directory by Peco and insert it at the current cursor position:
+
+```sh
+
+if [[ -z "$ZSH_CDR_DIR" ]]; then
+  ZSH_CDR_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/cdr"
+fi
+mkdir --parents "$ZSH_CDR_DIR"
+
+autoload -Uz chpwd_recent_dirs cdr
+autoload -U add-zsh-hook
+add-zsh-hook chpwd chpwd_recent_dirs
+zstyle ':chpwd:*' recent-dirs-file "$ZSH_CDR_DIR"/recent-dirs
+zstyle ':chpwd:*' recent-dirs-max 1000
+# fall through to cd
+zstyle ':chpwd:*' recent-dirs-default yes
+
+  function peco-cdr () {
+    local current_lbuffer="$LBUFFER"
+    local current_rbuffer="$RBUFFER"
+    local selected=$(cdr -l | peco --prompt 'cdr >')
+    if [ -n "$selected" ]; then
+      tokens=("${(z)selected}")
+      dir=${tokens[2]}
+      BUFFER="${current_lbuffer}${dir}${current_rbuffer}"
       CURSOR=$#BUFFER
     fi
   }
-
-  function peco-files() {
-    local current_buffer=$BUFFER
-    if command -v fd >/dev/null 2>&1; then
-      local file="$(command fd --type file --hidden --no-ignore --exclude .git/ --color never | peco)"
-    elif command -v rg >/dev/null 2>&1; then
-      local file="$(rg --glob "" --files --hidden --no-ignore-vcs --iglob !.git/ --color never | peco)"
-    elif command -v ag >/dev/null 2>&1; then
-      local file="$(ag --files-with-matches --unrestricted --skip-vcs-ignores --ignore .git/ --nocolor -g "" | peco)"
-    else
-      local file="$(
-      command find \( -path '*/\.*' -o -fstype dev -o -fstype proc \) -type f -print 2> /dev/null \
-        | sed 1d \
-        | cut -b3- \
-        | awk '{a[length($0)" "NR]=$0}END{PROCINFO["sorted_in"]="@ind_num_asc"; for(i in a) print a[i]}' - \
-        | peco
-      )"
-    fi
-
-    if [ -n "$file" ]; then
-      file=$(echo "$file" | tr --delete '\n')
-      file=$(printf %q "$file")
-      BUFFER="${current_buffer}${file}"
-      CURSOR=$#BUFFER
-    fi
-  }
-
-  zle -N peco-directories
-  bindkey '^Xf' peco-directories
-  zle -N peco-files
-  bindkey '^X^f' peco-files
 ```

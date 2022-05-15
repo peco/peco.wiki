@@ -21,6 +21,7 @@
 * **CTRL-e** - Move cursor to the end of the line
 * **CTRL-b** - Move cursor backward one character
 * **CTRL-f** - Move cursor forward one character
+* **CTRL-v** - Show context: lines around a selected search-result (ViewArround)
 
 ### Editing Shortcuts
 * **backspace** - Delete one character backward
